@@ -1,0 +1,36 @@
+name: Publish to InMotion
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: inmotion-production
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'arnoarno55/riviera-rush' && github.repository_id == '1506670489' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -I deploy.py check
+      - run: python3 -I test_deploy.py
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Publish static files and verify HTTPS content
+        run: python3 -I deploy.py publish
+        env:
+          GH_TOKEN: ${{ github.token }}
