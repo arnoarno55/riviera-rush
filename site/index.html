@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-CA" data-aj-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riviera Rush · Coastal car race | Arnaud Joakim</title>
+<meta name="description" content="Race three rivals on a sunset coastal circuit in Riviera Rush.">
+<link rel="canonical" href="https://arnaudjoakim.com/riviera-rush/">
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/riviera-rush/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/riviera-rush/fr/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/riviera-rush/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://arnaudjoakim.com/riviera-rush/">
+<meta property="og:title" content="Riviera Rush · Coastal car race">
+<meta property="og:description" content="Race three rivals on a sunset coastal circuit in Riviera Rush.">
+<meta property="og:image" content="https://arnaudjoakim.com/riviera-rush/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three cars ahead of the red supercar on the starting grid at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/icons/favicon.svg"><link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/site.css"><link rel="stylesheet" href="/riviera-rush/style.css">
+<script defer src="/riviera-rush/assets.js"></script>
+<!-- Pilot Light analytics via Tag Manager -->
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'riviera-rush';
+  const bindings = [{'#language':'language_change','#sound':'sound_change'},{}];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  const actions=new Set(['game_start','restart','pause','resume','race_complete','race_win','guide_open','guide_close','fullscreen_change','car_change','race_load_failure','retry_load']);
+  window.ajUsage=action=>{if(actions.has(action))usage(action)};
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+<script defer src="/riviera-rush/game.js"></script>
+<script type="application/ld+json" id="game-schema">{"@context":"https://schema.org","@type":"VideoGame","name":"Riviera Rush","url":"https://arnaudjoakim.com/riviera-rush/","inLanguage":"en-CA","description":"Race three rivals on a sunset coastal circuit in Riviera Rush.","image":"https://arnaudjoakim.com/riviera-rush/share.png","gamePlatform":"Web browser","genre":"Racing","isAccessibleForFree":true}</script>
+</head>
+<body class="aj-app" id="top">
+<main id="race" data-state="ready">
+<canvas id="scene" role="img" aria-label="Riviera Rush"></canvas>
+<div class="shade"></div>
+<header>
+<a class="aj-sign" href="/"><img src="/brand/pilot-light-dark.svg" width="42" height="42" alt="">Arnaud Joakim</a>
+<div class="tools">
+<button id="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.2C12 12.4 12 12.6 12 14m0 2.5v.1"/></svg><span data-t="guide">Race guide</span></button>
+<button id="language" lang="fr">FR</button>
+<button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="full"><svg viewBox="0 0 24 24"><path id="expand" d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+</div>
+</header>
+<div class="readout left">
+<div><small data-t="place">Position</small><strong id="rank">4</strong><span> / 4</span></div>
+<div><small data-t="lap">Lap</small><strong id="lap">1</strong><span> / 3</span></div>
+<output id="gap" hidden></output>
+</div>
+<div class="readout right">
+<small data-t="time">Race time</small>
+<strong id="clock">00:00.00</strong>
+<div id="bestRow"><svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 1 1-12 0Zm0 1H2c0 6 3 7 5 7m11-7h4c0 6-3 7-5 7m-5 3v5m-4 0h8"/></svg><span data-t="best">Best</span> <span id="best">--:--.--</span></div>
+</div>
+<div id="hero">
+<h1 aria-label="Riviera Rush"><i></i>Riviera <b>Rush</b></h1>
+<p id="goal">Finish first in 3 laps to unlock the gold car.</p>
+</div>
+<div id="nav" hidden><div id="turn"></div><div id="hint"></div></div>
+<div id="lights" hidden></div>
+<div id="speed">
+<canvas id="gauge" width="500" height="420"></canvas>
+<div class="dial"><strong id="velocity">0</strong><small>KM/H</small></div>
+</div>
+<div id="chart"><canvas id="map" width="480" height="292"></canvas><span id="remaining"></span></div>
+<div id="message" aria-live="polite" hidden></div>
+<div id="actions">
+<button id="start" class="primary" disabled><svg viewBox="0 0 20 20"><path d="M4 2l13 8-13 8z"/></svg><span data-t="start">Start race</span><kbd data-t="enter">Enter</kbd></button>
+<button id="paint" hidden></button>
+</div>
+<div id="keys">
+<div data-pad="steer"><button data-key="left"><kbd>←</kbd></button><button data-key="right"><kbd>→</kbd></button><span data-t="steer">Steer</span></div>
+<div data-pad="gas"><button data-key="gas"><kbd>↑</kbd></button><span data-t="gas">Accelerate</span></div>
+<div data-pad="brake"><button data-key="brake"><kbd>↓</kbd></button><span data-t="brake">Brake</span></div>
+<div><button id="pause"><kbd>P</kbd> <span data-t="pause">Pause</span></button></div>
+<div><button id="restart"><kbd>R</kbd> <span data-t="restart">Restart</span></button></div>
+</div>
+<div id="cover" hidden></div>
+<canvas id="celebration" hidden></canvas>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="headline" hidden></section>
+<div id="live" aria-live="polite" class="sr"></div>
+<div id="loadError" role="alert" hidden><span id="failed">The circuit could not load.</span><button id="retryLoad">Reload</button></div>
+<noscript>Enable JavaScript to race.</noscript>
+</main>
+<footer id="aj-end">
+  <div class="aj-base">
+    <div class="aj-row">
+      <div><a class="aj-name" href="/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
+      <div class="aj-tag"><span lang="en">Applied AI &amp; automation · Montréal</span><span lang="fr">IA appliquée et automatisation · Montréal</span></div></div>
+      <div class="aj-group">
+        <a href="/#tools" data-foot="tools"><span lang="en">Tools</span><span lang="fr">Outils</span></a>
+        <a href="/#profile" data-foot="profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="aj-message" href="/contact/" data-foot="contact"><span lang="en">Contact me</span><span lang="fr">Me joindre</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aj-row aj-bottom"><span>© 2026 Arnaud Joakim</span>
+      <div class="aj-group">
+        <a href="/privacy/" class="aj-privacy"><span lang="en">Privacy policy</span><span lang="fr">Confidentialité</span></a>
+        <span id="aj-analytics"></span>
+        <a href="#top" data-foot="top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement, end = document.getElementById('aj-end');
+  function sync() {
+    const lang = root.lang.startsWith('fr') ? '#fr' : '';
+    end.querySelector('.aj-message').href = '/contact/' + lang;
+    end.querySelector('.aj-privacy').href = '/privacy/' + lang;
+  }
+  sync();
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+  end.querySelector('[data-foot="top"]').addEventListener('click',e=>{
+    e.preventDefault();
+    const first = document.querySelector('a.aj-sign') || document.body;
+    first.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.raceTelemetry)return;
+  document.getElementById('loadError').hidden=false;
+  window.ajUsage?.('race_load_failure');
+  document.getElementById('retryLoad').onclick=function(){window.ajUsage?.('retry_load');location.reload()};
+},{once:true});
+</script>
+</body></html>
